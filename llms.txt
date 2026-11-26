@@ -1,0 +1,19 @@
+# game-event-replay-service
+
+> Typed service that replays game platform deliveries and paces dead-letter redrives.
+
+## What this repository proves
+
+User outcome: Recover missed game state transitions and pace selected dead letters from one typed route.
+Use case: game event recovery
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: typescript
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `/v1/account/webhooks/deliveries/`
+
+Infrai capabilities used: account.webhooks.deliveries, queue.dlq.redrive
+Runnable entry points: see README.md
+Verification sources: `test/replay_policy.test.ts`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
